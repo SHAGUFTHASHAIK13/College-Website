@@ -1,70 +1,136 @@
-# Modern College Website - Apex Institute of Technology
+# 🎓 Apex Institute of Technology | Full-Stack Enterprise Platform
 
-A modern, responsive, and professional multi-page college website built using semantic HTML5, vanilla CSS3 custom design tokens, and modular vanilla JavaScript.
+[![React](https://img.shields.io/badge/React-18.2-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)
+[![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![Django REST Framework](https://img.shields.io/badge/DRF-3.16-red?logo=django&logoColor=white)](https://www.django-rest-framework.org/)
+[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![MySQL](https://img.shields.io/badge/MySQL-Supported-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## 🚀 Features
+An enterprise-grade, high-performance **Full-Stack Web Application** built for **Apex Institute of Technology** using **React.js 18**, **Django 5.x**, **Django REST Framework (DRF)**, **MySQL / Django ORM**, and modern **CSS3 Glassmorphism**.
 
-- **🏠 Home Page**: 
-  - Dynamic full-screen image slider with custom progress indicators and keyboard/mouse navigations.
-  - Live admission open ticker.
-  - Event countdown timer.
-  - Statistics counter animating values from `0` to target statistics.
-  - Recent announcements feed.
-  - Student testimonial slider.
-  - Interactive FAQ accordion.
-- **🧭 Translucent Blur Sticky Header**: Glassmorphism navigation bar that drops shadows and blurs background on scroll, with compact size shift. Includes built-in custom SVG icons.
-- **🌒 Dark Mode Theme Switcher**: Full site color scheme shift with custom HSL palette mapping. Preference is persisted across sessions in `localStorage`.
-- **⚡ Preloader Screen**: Sleek loading screen with rotating spinner and institute emblem that fades out smoothly once content loads.
-- **📝 Form Validation & Draft Persistence**:
-  - Contact Us form & Admissions Application form validated using custom JavaScript (valid email patterns, 10-digit telephone structures, mandatory inputs).
-  - Keeps draft input values saved in `localStorage` on-input to prevent data loss in case of accidental reloads or tabs switching.
-- **🖼 Category Image Gallery & Custom Lightbox**:
-  - Categorized media gallery (Campus, Labs, Library) with hover zoom-in scaling.
-  - Custom JavaScript Lightbox showing full-screen previews with close buttons, next/previous buttons, and keyboard controls (Escape, ArrowRight, ArrowLeft).
-- **👨‍🏫 Live Search Filter**: Dynamic input filtering in Faculty directory to search by name and drop-down filter by engineering/management departments.
-- **💾 Last Viewed Department Memory**: When a user clicks 'Learn More' on a department card, the card's ID is stored in `localStorage`. Upon return, that card is automatically scrolled into view and highlighted with a pulsing brand border.
-- **🔔 Toast Alert Systems**: Non-blocking minimalist notification popups for form submissions, brochure downloads, and event registrations.
-- **👣 Clean Footer**: Structured bottom footer with quick navigation links, social networks SVG vectors, and office address contact blocks.
+---
 
-## 📂 Folder Structure
+## 🌟 Key Features
+
+- **🏛️ Academic & Faculty Directory**: Dynamic search and department filtering powered by Django REST ViewSets.
+- **📝 Admission Portal & Application Tracker**: Online application submission with instant UUID generation, draft auto-saving in `localStorage`, and status lookup by Email or Application ID.
+- **📅 Events & Workshop Hub**: Comprehensive event calendar with online participant registration.
+- **🖼️ Category Photo Lightbox**: Filterable campus gallery (Campus, Labs, Library, Sports) with keyboard-navigable full-screen Lightbox viewer.
+- **🌒 Dynamic Theme Switcher**: Glassmorphic UI with HSL design tokens and light/dark theme preference persisted across browser sessions.
+- **⚡ Live Ticker Marquee**: Real-time announcement marquee header fed directly from backend REST APIs.
+
+---
+
+## 🏗️ System Architecture
+
+```text
+┌─────────────────────────────────────────────────────────┐
+│              React 18 Single Page App                   │
+│  (UI Components, Theme Context, Router, Axios Client)   │
+└────────────────────────────┬────────────────────────────┘
+                             │  HTTP / REST APIs
+┌────────────────────────────▼────────────────────────────┐
+│          Django REST Framework (DRF) Service            │
+│  (DefaultRouter, ViewSets, ModelSerializers, CORS)      │
+└────────────────────────────┬────────────────────────────┘
+                             │  Django ORM
+┌────────────────────────────▼────────────────────────────┐
+│           MySQL / SQLite Database Storage               │
+└─────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 📂 Repository Folder Structure
 
 ```text
 college-website/
 │
-├── index.html
-├── style.css
-├── script.js
-├── README.md
+├── docs/                            # Architectural & Database Documentation
+│   ├── architecture.md
+│   └── database.md
 │
-├── assets/
-│   ├── images/
-│   │   ├── campus/        # Hero banner sliders & campus view photos
-│   │   ├── departments/   # Technology department previews
-│   │   ├── faculty/       # Faculty profiles
-│   │   ├── events/        # Upcoming workshops & cultural fests
-│   │   └── gallery/       # Sports, labs, library images
-│   └── icons/
+├── postman/                         # Postman REST API Collection
+│   └── apex_college_api.json
 │
-└── pages/
-    ├── about.html         # Vision, mission, history, HOD message
-    ├── admissions.html    # Courses, eligibility, fees accordion, apply form
-    ├── departments.html   # Department grid
-    ├── placements.html    # Placement statistics & recruiters
-    ├── faculty.html       # Searchable faculty members directory
-    ├── gallery.html       # Media grid with lightbox preview modal
-    ├── events.html        # Upcoming workshops and fests list
-    └── contact.html       # Google maps, office hours & Contact Us form
+├── backend/                         # Django REST Framework Backend Service
+│   ├── manage.py
+│   ├── requirements.txt
+│   ├── config/                      # Settings & Core Configuration
+│   └── api/                         # ORM Models, Serializers, ViewSets, URLs
+│
+└── frontend/                        # React 18 & Vite Frontend Service
+    ├── package.json
+    ├── vite.config.js
+    └── src/
+        ├── constants/               # Nav links, FAQs, and slide constants
+        ├── services/                # Axios API Client
+        ├── context/                 # Theme Provider
+        ├── components/              # Layout, UI Primitives, Feature Cards
+        ├── pages/                   # Application Page Views
+        └── styles/                  # HSL Theme Design System
 ```
 
-## 🛠 Tech Stack
+---
 
-- **Structure**: Semantic HTML5
-- **Styling**: Vanilla CSS3 (Custom Properties, Flexbox, CSS Grid, Transitions, Keyframe Animations)
-- **Logic**: Vanilla JavaScript ES6 (Intersection Observer API, Local Storage APIs, DOM manipulation)
-- **Vectors**: SVG icons embedded directly for speed and offline compatibility.
+## 🚀 Quick Start Guide
 
-## 💻 How to Run
+### Prerequisites
+- **Python**: 3.10+
+- **Node.js**: 18+ (npm 9+)
 
-1. Clone or download the repository directory.
-2. Open `index.html` in any modern web browser directly, or serve it using local server extensions like Live Server in VS Code.
-3. Switch between Light/Dark modes using the theme toggle in the header, submit forms to verify toast notifications, and explore the interactive image lightbox.
+### 1. Backend Setup (Django + DRF)
+
+```bash
+cd backend
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run migrations & seed initial sample database
+python manage.py migrate
+python manage.py seed_db
+
+# Start Django Development Server
+python manage.py runserver 8000
+```
+*Backend API active at `http://localhost:8000/api/`*
+
+### 2. Frontend Setup (React + Vite)
+
+```bash
+cd frontend
+
+# Install Node dependencies
+npm install
+
+# Start Vite Development Server
+npm run dev
+```
+*Frontend active at `http://localhost:3000/`*
+
+---
+
+## 🔌 REST API Endpoints Overview
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/departments/` | List all academic departments & faculty count |
+| `GET` | `/api/faculty/?department={id}&search={query}` | Filterable & searchable faculty directory |
+| `GET` | `/api/announcements/?is_ticker=true` | Fetch active marquee ticker announcements |
+| `GET` | `/api/events/` | List upcoming workshops, hackathons & symposiums |
+| `POST` | `/api/events/{id}/register/` | Register participant for an event |
+| `POST` | `/api/admissions/apply/` | Submit online admission application |
+| `GET` | `/api/admissions/track/?query={email|id}` | Search admission application status |
+| `GET` | `/api/gallery/?category={Campus|Labs|Library}`| Filter campus photo gallery |
+| `GET` | `/api/placements/` | Placement stats & corporate recruiter data |
+| `POST` | `/api/contact/` | Submit Contact Us inquiry message |
+| `GET` | `/api/stats/` | Institute statistics counters |
+
+---
+
+## 📄 License & Contributing
+
+- Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
+- Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for pull request conventions and code style rules.

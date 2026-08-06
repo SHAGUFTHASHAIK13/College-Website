@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "Apex Institute REST API Collection",
+    "description": "Postman API Collection for testing Django REST Framework endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Departments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/departments/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "departments", ""]
+        }
+      }
+    },
+    {
+      "name": "Get Faculty Directory",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/faculty/?department=1&search=Aris",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "faculty", ""],
+          "query": [
+            { "key": "department", "value": "1" },
+            { "key": "search", "value": "Aris" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Announcements Ticker",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/announcements/?is_ticker=true",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "announcements", ""],
+          "query": [{ "key": "is_ticker", "value": "true" }]
+        }
+      }
+    },
+    {
+      "name": "Submit Admission Application",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_name\": \"Johnathan Smith\",\n  \"email\": \"johnathan@example.com\",\n  \"phone\": \"+1 555 987 6543\",\n  \"course_applied\": \"B.Tech Computer Science & Engineering\",\n  \"high_school_percentage\": 94.5\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/admissions/apply/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "admissions", "apply", ""]
+        }
+      }
+    },
+    {
+      "name": "Track Admission Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/admissions/track/?query=johnathan@example.com",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "admissions", "track", ""],
+          "query": [{ "key": "query", "value": "johnathan@example.com" }]
+        }
+      }
+    }
+  ]
+}
