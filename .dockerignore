@@ -1,0 +1,17 @@
+.git
+.github
+.vscode
+.env
+.env.*
+!.env.example
+frontend/node_modules
+frontend/dist
+backend/__pycache__
+backend/**/__pycache__
+backend/*.sqlite3
+backend/staticfiles
+backend/media
+docs
+postman
+*.log
+*.md

@@ -130,6 +130,14 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+FRONTEND_DIST_DIR = (
+    BASE_DIR / 'frontend_dist'
+    if (BASE_DIR / 'frontend_dist').exists()
+    else BASE_DIR.parent / 'frontend' / 'dist'
+)
+if FRONTEND_DIST_DIR.exists():
+    WHITENOISE_ROOT = FRONTEND_DIST_DIR
+
 STORAGES = {
     'default': {
         'BACKEND': 'django.core.files.storage.FileSystemStorage',
