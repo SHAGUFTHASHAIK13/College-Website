@@ -1,7 +1,7 @@
 # 🎓 Apex Institute of Technology | Full-Stack Enterprise Platform
 
 [![React](https://img.shields.io/badge/React-18.2-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)
-[![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![Django](https://img.shields.io/badge/Django-5.0-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
 [![Django REST Framework](https://img.shields.io/badge/DRF-3.16-red?logo=django&logoColor=white)](https://www.django-rest-framework.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![MySQL](https://img.shields.io/badge/MySQL-Supported-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
@@ -88,9 +88,9 @@ cd backend
 # Install dependencies
 pip install -r requirements.txt
 
-# Run migrations & seed initial sample database
+# Copy .env.example to .env and set DJANGO_DEBUG=True for local development
 python manage.py migrate
-python manage.py seed_db
+python manage.py seed_db  # add --with-sample-data for local dev sample applicant
 
 # Start Django Development Server
 python manage.py runserver 8000
@@ -122,7 +122,7 @@ npm run dev
 | `GET` | `/api/events/` | List upcoming workshops, hackathons & symposiums |
 | `POST` | `/api/events/{id}/register/` | Register participant for an event |
 | `POST` | `/api/admissions/apply/` | Submit online admission application |
-| `GET` | `/api/admissions/track/?query={email|id}` | Search admission application status |
+| `GET` | `/api/admissions/track/?query={application_uuid}` | Search admission application status by UUID (optional `&email={email}`) |
 | `GET` | `/api/gallery/?category={Campus|Labs|Library}`| Filter campus photo gallery |
 | `GET` | `/api/placements/` | Placement stats & corporate recruiter data |
 | `POST` | `/api/contact/` | Submit Contact Us inquiry message |

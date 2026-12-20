@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -50,6 +50,23 @@ function App() {
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/contact" element={<Contact showToast={showToast} />} />
               <Route path="/track-status" element={<TrackStatus />} />
+              <Route
+                path="*"
+                element={
+                  <div className="section">
+                    <div className="container" style={{ maxWidth: '640px', textAlign: 'center' }}>
+                      <div className="glass-card" style={{ padding: '3rem 2rem' }}>
+                        <span className="section-badge">404</span>
+                        <h1 className="section-title">Page Not Found</h1>
+                        <p className="section-desc" style={{ marginBottom: '2rem' }}>
+                          The page you are looking for does not exist or has been moved.
+                        </p>
+                        <Link to="/" className="btn btn-primary">Back to Home</Link>
+                      </div>
+                    </div>
+                  </div>
+                }
+              />
             </Routes>
           </main>
           <Footer />

@@ -9,6 +9,7 @@ const TrackStatus = () => {
 
   const [query, setQuery] = useState(initialQuery);
   const [result, setResult] = useState(null);
+  const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
 
@@ -18,11 +19,13 @@ const TrackStatus = () => {
 
     setLoading(true);
     setSearched(true);
+    setErrorMsg('');
     try {
       const data = await trackAdmissionStatus(query.trim());
       setResult(data);
       setLoading(false);
     } catch (err) {
+      setErrorMsg(err.response?.data?.error || '');
       setResult({ found: false });
       setLoading(false);
     }
@@ -50,7 +53,7 @@ const TrackStatus = () => {
           <span className="section-badge">Student Portal</span>
           <h1 className="section-title">Track Application Status</h1>
           <p className="section-desc">
-            Enter your Email address or Application ID to check the current review stage of your admission.
+            Enter your unique Application ID (UUID) to check the current review stage of your admission.
           </p>
         </div>
 
@@ -61,7 +64,7 @@ const TrackStatus = () => {
               <input
                 type="text"
                 className="form-input"
-                placeholder="Enter Email or Application UUID (e.g. john.doe@example.com)"
+                placeholder="Enter Application UUID (e.g. 550e8400-e29b-41d4-a716-446655440000)"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
@@ -78,9 +81,11 @@ const TrackStatus = () => {
             {!result || !result.found || !result.applications || result.applications.length === 0 ? (
               <div className="glass-card" style={{ textAlign: 'center', padding: '3rem 2rem' }}>
                 <AlertCircle size={48} color="#ef4444" style={{ marginBottom: '1rem' }} />
-                <h3>No Application Found</h3>
+                <h3>{errorMsg ? 'Invalid Application ID' : 'No Application Found'}</h3>
                 <p style={{ color: 'var(--text-muted)', marginTop: '0.5rem' }}>
-                  We could not find any records matching "<strong>{query}</strong>". Please verify your entry and try again.
+                  {errorMsg || (
+                    <>We could not find any records matching "<strong>{query}</strong>". Please verify your entry and try again.</>
+                  )}
                 </p>
               </div>
             ) : (

@@ -6,7 +6,14 @@ from api.models import (
 import datetime
 
 class Command(BaseCommand):
-    help = 'Seeds initial sample college data into MySQL / SQLite database'
+    help = 'Seeds initial catalog college data into MySQL / SQLite database'
+
+    def add_arguments(self, parser):
+        parser.add_argument(
+            '--with-sample-data',
+            action='store_true',
+            help='Also seed sample admission application PII (for local development only).',
+        )
 
     def handle(self, *args, **options):
         self.stdout.write(self.style.SUCCESS('Starting database seeding...'))
@@ -372,16 +379,18 @@ class Command(BaseCommand):
         for s in stats_data:
             InstituteStat.objects.get_or_create(key=s['key'], defaults=s)
 
-        # 9. Sample Admission Application
-        AdmissionApplication.objects.get_or_create(
-            email='john.doe@example.com',
-            defaults={
-                'student_name': 'John Doe',
-                'phone': '+1 (555) 987-6543',
-                'course_applied': 'B.Tech CSE',
-                'high_school_percentage': 94.5,
-                'status': 'Approved'
-            }
-        )
+        # 9. Sample Admission Application (local development only)
+        if options['with_sample_data']:
+            AdmissionApplication.objects.get_or_create(
+                email='john.doe@example.com',
+                defaults={
+                    'student_name': 'John Doe',
+                    'phone': '+1 (555) 987-6543',
+                    'course_applied': 'B.Tech CSE',
+                    'high_school_percentage': 94.5,
+                    'status': 'Approved'
+                }
+            )
+            self.stdout.write(self.style.WARNING('Seeded sample admission application (dev only).'))
 
         self.stdout.write(self.style.SUCCESS('Database seeding completed successfully!'))

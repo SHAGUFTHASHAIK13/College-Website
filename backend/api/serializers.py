@@ -44,12 +44,24 @@ class EventRegistrationSerializer(serializers.ModelSerializer):
     class Meta:
         model = EventRegistration
         fields = '__all__'
+        read_only_fields = ('event', 'registered_at')
 
 class AdmissionApplicationSerializer(serializers.ModelSerializer):
     class Meta:
         model = AdmissionApplication
         fields = '__all__'
         read_only_fields = ('application_id', 'status', 'created_at')
+
+    def validate_high_school_percentage(self, value):
+        if value < 0 or value > 100:
+            raise serializers.ValidationError('High school percentage must be between 0 and 100.')
+        return value
+
+class AdmissionTrackSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AdmissionApplication
+        fields = ('id', 'application_id', 'student_name', 'course_applied', 'high_school_percentage', 'status', 'created_at')
+        read_only_fields = fields
 
 class GalleryImageSerializer(serializers.ModelSerializer):
     class Meta:

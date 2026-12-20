@@ -26,7 +26,12 @@ const EventModal = ({ event, onClose, onSuccess }) => {
       onClose();
     } catch (err) {
       setLoading(false);
-      setError(err.response?.data?.error || err.response?.data?.detail || 'Failed to submit registration. Please try again.');
+      const data = err.response?.data;
+      const firstFieldError =
+        data && typeof data === 'object'
+          ? Object.values(data).flat().find((v) => typeof v === 'string')
+          : null;
+      setError(data?.error || data?.detail || firstFieldError || 'Failed to submit registration. Please try again.');
     }
   };
 

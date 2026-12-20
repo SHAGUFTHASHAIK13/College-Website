@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = '/api';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -10,7 +10,7 @@ const api = axios.create({
 });
 
 export const getDepartments = async (search = '') => {
-  const response = await api.get(`/departments/${search ? `?search=${search}` : ''}`);
+  const response = await api.get(`/departments/${search ? `?search=${encodeURIComponent(search)}` : ''}`);
   return response.data;
 };
 
@@ -20,24 +20,23 @@ export const getDepartmentById = async (id) => {
 };
 
 export const getFaculty = async (departmentId = '', search = '') => {
-  let url = '/faculty/?';
-  if (departmentId) url += `department=${departmentId}&`;
-  if (search) url += `search=${encodeURIComponent(search)}`;
-  const response = await api.get(url);
+  const params = new URLSearchParams();
+  if (departmentId) params.set('department', departmentId);
+  if (search) params.set('search', search);
+  const qs = params.toString();
+  const response = await api.get(`/faculty/${qs ? `?${qs}` : ''}`);
   return response.data;
 };
 
 export const getAnnouncements = async (isTicker = null) => {
-  let url = '/announcements/';
-  if (isTicker !== null) url += `?is_ticker=${isTicker}`;
-  const response = await api.get(url);
+  const qs = isTicker !== null ? `?is_ticker=${encodeURIComponent(isTicker)}` : '';
+  const response = await api.get(`/announcements/${qs}`);
   return response.data;
 };
 
 export const getEvents = async (category = '') => {
-  let url = '/events/';
-  if (category) url += `?category=${category}`;
-  const response = await api.get(url);
+  const qs = category ? `?category=${encodeURIComponent(category)}` : '';
+  const response = await api.get(`/events/${qs}`);
   return response.data;
 };
 
@@ -51,15 +50,17 @@ export const submitAdmission = async (formData) => {
   return response.data;
 };
 
-export const trackAdmissionStatus = async (query) => {
-  const response = await api.get(`/admissions/track/?query=${encodeURIComponent(query)}`);
+export const trackAdmissionStatus = async (query, email = '') => {
+  const params = new URLSearchParams();
+  params.set('query', query);
+  if (email) params.set('email', email);
+  const response = await api.get(`/admissions/track/?${params.toString()}`);
   return response.data;
 };
 
 export const getGalleryImages = async (category = '') => {
-  let url = '/gallery/';
-  if (category && category !== 'All') url += `?category=${category}`;
-  const response = await api.get(url);
+  const qs = category && category !== 'All' ? `?category=${encodeURIComponent(category)}` : '';
+  const response = await api.get(`/gallery/${qs}`);
   return response.data;
 };
 
