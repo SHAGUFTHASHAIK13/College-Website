@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { submitAdmission } from '../services/api';
+import { submitAdmission, extractApiError } from '../services/api';
 import { CheckCircle, ShieldCheck, FileCheck, HelpCircle, ArrowRight, Save, Award } from 'lucide-react';
 
 const DRAFT_KEY = 'apex_admission_draft';
@@ -54,7 +54,7 @@ const Admissions = ({ showToast }) => {
       showToast('Application submitted successfully!', 'success');
     } catch (err) {
       setSubmitting(false);
-      setError(err.response?.data?.error || 'Submission failed. Please check form values and try again.');
+      setError(extractApiError(err, 'Submission failed. Please check form values and try again.'));
     }
   };
 

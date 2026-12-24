@@ -4,10 +4,32 @@ const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$
 
 const api = axios.create({
   baseURL: API_BASE_URL,
+  xsrfCookieName: 'csrftoken',
+  xsrfHeaderName: 'X-CSRFToken',
   headers: {
     'Content-Type': 'application/json',
   },
 });
+
+export const extractApiError = (err, fallback = 'Request failed. Please try again.') => {
+  const data = err?.response?.data;
+  if (!err?.response) {
+    return 'Cannot reach the backend server. Please check your connection or confirm the API server is running.';
+  }
+  if (typeof data === 'string' && data.trim()) return data;
+  if (data && typeof data === 'object') {
+    if (data.error) return data.error;
+    if (data.detail) return data.detail;
+    const entries = Object.entries(data);
+    if (entries.length > 0) {
+      const [field, msgs] = entries[0];
+      const msg = Array.isArray(msgs) ? msgs[0] : String(msgs);
+      const label = field.replace(/_/g, ' ');
+      return `${label}: ${msg}`;
+    }
+  }
+  return fallback;
+};
 
 export const getDepartments = async (search = '') => {
   const response = await api.get(`/departments/${search ? `?search=${encodeURIComponent(search)}` : ''}`);

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { submitContact } from '../services/api';
+import { submitContact, extractApiError } from '../services/api';
 import { MapPin, Phone, Mail, Clock, Send, MessageSquare } from 'lucide-react';
 
 const Contact = ({ showToast }) => {
@@ -21,7 +21,7 @@ const Contact = ({ showToast }) => {
       showToast('Thank you! Your inquiry message has been received.', 'success');
     } catch (err) {
       setSubmitting(false);
-      showToast('Failed to send message. Please try again.', 'error');
+      showToast(extractApiError(err, 'Failed to send message. Please try again.'), 'error');
     }
   };
 
