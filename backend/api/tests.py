@@ -1,6 +1,9 @@
 import datetime
+import os
+from unittest.mock import patch
 from django.contrib.auth import get_user_model
-from django.test import override_settings
+from django.core.management import call_command
+from django.test import TestCase, override_settings
 from rest_framework import status
 from rest_framework.test import APITestCase
 
@@ -227,3 +230,28 @@ class CollegeAPITests(APITestCase):
         # Closed event rejected
         closed_res = self.client.post(f'/api/events/{self.closed_event.id}/register/', payload, format='json')
         self.assertEqual(closed_res.status_code, status.HTTP_400_BAD_REQUEST)
+
+
+class EnsureSuperuserCommandTests(TestCase):
+    def test_skips_when_env_vars_missing(self):
+        User = get_user_model()
+        with patch.dict(os.environ, {
+            'DJANGO_SUPERUSER_USERNAME': '',
+            'DJANGO_SUPERUSER_EMAIL': '',
+            'DJANGO_SUPERUSER_PASSWORD': '',
+        }):
+            call_command('ensure_superuser')
+        self.assertEqual(User.objects.count(), 0)
+
+    def test_creates_superuser_idempotently(self):
+        User = get_user_model()
+        env = {
+            'DJANGO_SUPERUSER_USERNAME': 'ci_admin',
+            'DJANGO_SUPERUSER_EMAIL': 'ci_admin@example.com',
+            'DJANGO_SUPERUSER_PASSWORD': 'StrongUniqueTestPassword!987',
+        }
+        with patch.dict(os.environ, env):
+            call_command('ensure_superuser')
+            call_command('ensure_superuser')
+        self.assertEqual(User.objects.filter(username='ci_admin', is_superuser=True, is_staff=True).count(), 1)
+
