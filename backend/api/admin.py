@@ -36,9 +36,27 @@ class EventRegistrationAdmin(admin.ModelAdmin):
 
 @admin.register(AdmissionApplication)
 class AdmissionApplicationAdmin(admin.ModelAdmin):
-    list_display = ('application_id', 'student_name', 'course_applied', 'high_school_percentage', 'status', 'created_at')
+    list_display = ('application_id', 'student_name', 'email', 'course_applied', 'high_school_percentage', 'status', 'created_at')
+    list_editable = ('status',)
     list_filter = ('status', 'course_applied', 'created_at')
     search_fields = ('application_id', 'student_name', 'email', 'phone')
+    readonly_fields = ('application_id', 'created_at')
+    actions = ('approve_applications', 'mark_under_review', 'reject_applications')
+
+    @admin.action(description='Approve selected applications')
+    def approve_applications(self, request, queryset):
+        updated = queryset.update(status='Approved')
+        self.message_user(request, f'{updated} application(s) marked as Approved.')
+
+    @admin.action(description='Mark selected applications as Under Review')
+    def mark_under_review(self, request, queryset):
+        updated = queryset.update(status='Under Review')
+        self.message_user(request, f'{updated} application(s) marked as Under Review.')
+
+    @admin.action(description='Reject selected applications')
+    def reject_applications(self, request, queryset):
+        updated = queryset.update(status='Rejected')
+        self.message_user(request, f'{updated} application(s) marked as Rejected.')
 
 @admin.register(GalleryImage)
 class GalleryImageAdmin(admin.ModelAdmin):

@@ -255,3 +255,39 @@ class EnsureSuperuserCommandTests(TestCase):
             call_command('ensure_superuser')
         self.assertEqual(User.objects.filter(username='ci_admin', is_superuser=True, is_staff=True).count(), 1)
 
+
+@override_settings(
+    ALLOWED_HOSTS=['testserver', 'localhost', '127.0.0.1'],
+    SECURE_SSL_REDIRECT=False,
+)
+class AdmissionAdminActionTests(TestCase):
+    def setUp(self):
+        self.admin = get_user_model().objects.create_superuser(
+            username='admin_actions',
+            email='admin_actions@example.com',
+            password='StrongTestPassword!123',
+        )
+        self.app = AdmissionApplication.objects.create(
+            student_name='Action Student',
+            email='action@example.com',
+            phone='5550001111',
+            course_applied='B.Tech CSE',
+            high_school_percentage=90.0,
+        )
+        self.client.force_login(self.admin)
+
+    def test_bulk_approve_under_review_and_reject_actions(self):
+        url = '/admin/api/admissionapplication/'
+        for action_name, expected in [
+            ('approve_applications', 'Approved'),
+            ('mark_under_review', 'Under Review'),
+            ('reject_applications', 'Rejected'),
+        ]:
+            res = self.client.post(url, {
+                'action': action_name,
+                '_selected_action': [self.app.pk],
+            }, follow=True)
+            self.assertEqual(res.status_code, 200)
+            self.app.refresh_from_db()
+            self.assertEqual(self.app.status, expected)
+
